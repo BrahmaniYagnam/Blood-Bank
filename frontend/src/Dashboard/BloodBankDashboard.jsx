@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../Authenticationcontext/useAthu';
-import { getBloodInventory, getBloodBankStats } from '../services/bloodApi';
+import { useBloodBankData } from '../hooks/useBloodBankData';
 import Card from '../components/Card';
 import Button from '../components/Button';
 
@@ -9,30 +9,7 @@ import Button from '../components/Button';
  */
 const BloodBankDashboard = () => {
   const { user } = useAuth();
-  const [inventory, setInventory] = useState([]);
-  const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
-  const fetchDashboardData = async () => {
-    setLoading(true);
-    try {
-      const [inventoryData, statsData] = await Promise.all([
-        getBloodInventory().catch(() => []),
-        getBloodBankStats().catch(() => null),
-      ]);
-
-      setInventory(inventoryData);
-      setStats(statsData);
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { inventory, stats, loading, fetchDashboardData } = useBloodBankData();
 
   // Mock inventory if API returns empty
   const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];

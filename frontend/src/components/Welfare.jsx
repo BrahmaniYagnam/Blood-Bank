@@ -9,7 +9,7 @@ import {
   getNutritionGuidelines,
   getRewardsBalance,
   claimBenefit,
-} from '../services/welfareApi';
+} from '../services/WelfareApi';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import Modal from '../components/Modal';

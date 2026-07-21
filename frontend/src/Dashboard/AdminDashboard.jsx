@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { getAllUsers, getAllBloodRequests, getSystemAnalytics } from '../services/bloodApi';
+import { useState } from 'react';
+import { useAdminData } from '../hooks/useAdminData';
 import Card from '../components/Card';
 import Button from '../components/Button';
 
@@ -7,34 +7,8 @@ import Button from '../components/Button';
  * Admin Dashboard Component
  */
 const AdminDashboard = () => {
-  const [users, setUsers] = useState([]);
-  const [requests, setRequests] = useState([]);
-  const [analytics, setAnalytics] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { users, requests, analytics, loading } = useAdminData();
   const [activeTab, setActiveTab] = useState('overview');
-
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
-  const fetchDashboardData = async () => {
-    setLoading(true);
-    try {
-      const [usersData, requestsData, analyticsData] = await Promise.all([
-        getAllUsers().catch(() => []),
-        getAllBloodRequests().catch(() => []),
-        getSystemAnalytics().catch(() => null),
-      ]);
-
-      setUsers(usersData);
-      setRequests(requestsData);
-      setAnalytics(analyticsData);
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (loading) {
     return (

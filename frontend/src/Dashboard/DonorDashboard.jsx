@@ -1,11 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../Authenticationcontext/useAthu';
-import {
-  getDonorRequests,
-  getDonationHistory,
-  getUpcomingAppointments,
-  scheduleDonation,
-} from '../services/bloodApi';
+import { useDashboardData } from '../hooks/useDashboardData';
+import { scheduleDonation } from '../services/BloodApi';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
@@ -16,35 +12,8 @@ import Modal from '../components/Modal';
  */
  const DonorDashboard = () => {
   const { user } = useAuth();
-  const [requests, setRequests] = useState([]);
-  const [history, setHistory] = useState([]);
-  const [appointments, setAppointments] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { requests, history, appointments, loading } = useDashboardData();
   const [showAppointmentModal, setShowAppointmentModal] = useState(false);
-
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
-  const fetchDashboardData = async () => {
-    setLoading(true);
-    try {
-      // Fetch all dashboard data
-      const [requestsData, historyData, appointmentsData] = await Promise.all([
-        getDonorRequests().catch(() => []),
-        getDonationHistory().catch(() => []),
-        getUpcomingAppointments().catch(() => []),
-      ]);
-
-      setRequests(requestsData);
-      setHistory(historyData);
-      setAppointments(appointmentsData);
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleScheduleAppointment = () => {
     setShowAppointmentModal(true);

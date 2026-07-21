@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../Authenticationcontext/useAthu';
-import { getHospitalRequests, createBloodRequest } from '../services/bloodApi';
+import { createBloodRequest } from '../services/BloodApi';
+import { useHospitalRequests } from '../hooks/useHospitalRequests';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
@@ -11,8 +12,7 @@ import Input from '../components/Input';
  */
 const HospitalDashboard = () => {
   const { user } = useAuth();
-  const [requests, setRequests] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { requests, loading, fetchRequests } = useHospitalRequests();
   const [showRequestModal, setShowRequestModal] = useState(false);
   const [requestForm, setRequestForm] = useState({
     bloodType: '',
@@ -22,22 +22,6 @@ const HospitalDashboard = () => {
   });
 
   const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
-
-  useEffect(() => {
-    fetchRequests();
-  }, []);
-
-  const fetchRequests = async () => {
-    setLoading(true);
-    try {
-      const data = await getHospitalRequests().catch(() => []);
-      setRequests(data);
-    } catch (error) {
-      console.error('Error fetching requests:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleRequestChange = (e) => {
     const { name, value } = e.target;

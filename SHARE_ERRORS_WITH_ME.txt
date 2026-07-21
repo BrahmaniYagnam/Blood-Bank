@@ -1,0 +1,99 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                    HOW TO SHARE YOUR ERRORS WITH ME                       ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+I WILL FIX YOUR ERRORS IMMEDIATELY!
+But first, I need to see the error messages.
+
+════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Open PowerShell
+─────────────────────────────────────────────────────────────────────────────
+
+Right-click desktop or start menu
+Select: "Open PowerShell" or "Open Terminal"
+
+════════════════════════════════════════════════════════════════════════════
+
+STEP 2: Navigate to BDMSP folder
+─────────────────────────────────────────────────────────────────────────────
+
+Copy and paste this:
+
+  cd "C:\Users\Y Brahmani\OneDrive\Desktop\BDMSP"
+
+Press Enter
+
+════════════════════════════════════════════════════════════════════════════
+
+STEP 3: Try to build the project
+─────────────────────────────────────────────────────────────────────────────
+
+Copy and paste this:
+
+  mvn clean install -DskipTests
+
+Press Enter
+
+Wait for it to finish (or fail)
+
+════════════════════════════════════════════════════════════════════════════
+
+STEP 4: Copy the ERROR MESSAGE
+─────────────────────────────────────────────────────────────────────────────
+
+Look for lines that say:
+  ❌ ERROR
+  ❌ [ERROR]
+  ❌ Exception
+  ❌ BUILD FAILURE
+
+Copy everything from the error to the bottom of the output
+
+════════════════════════════════════════════════════════════════════════════
+
+STEP 5: SHARE IT WITH ME
+─────────────────────────────────────────────────────────────────────────────
+
+Reply to me with:
+
+  1. What you ran: (example: mvn clean install)
+  
+  2. The complete error message: (copy-paste from terminal)
+  
+  3. Any other details:
+     - Error code
+     - Line number
+     - File name
+     - When it happens
+
+════════════════════════════════════════════════════════════════════════════
+
+EXAMPLE ERROR FORMAT:
+─────────────────────────────────────────────────────────────────────────────
+
+I ran: mvn clean install -DskipTests
+
+Error:
+  [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project bdmsp-application: Compilation failure: /C:/Users/Y Brahmani/OneDrive/Desktop/BDMSP/src/main/java/com/bdmsp/entity/User.java:[45,5] unknown symbol
+
+════════════════════════════════════════════════════════════════════════════
+
+ONCE YOU SHARE THIS, I WILL:
+─────────────────────────────────────────────────────────────────────────────
+
+✅ Identify the exact problem
+✅ Fix the code
+✅ Upload the corrected files
+✅ Verify it works
+✅ Explain what was wrong
+
+════════════════════════════════════════════════════════════════════════════
+
+I'M READY!
+
+Share the error message and I'll fix it right away! 🔧
+
+════════════════════════════════════════════════════════════════════════════
